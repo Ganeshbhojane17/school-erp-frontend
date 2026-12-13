@@ -1,0 +1,437 @@
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>School<span>ERP</span></h2>
+        <small>Management System</small>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="navigation">
+
+      <a class="nav-item" routerLink="/dashboard" 
+         routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span class="nav-icon">▦</span>
+        Dashboard
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♙</span>
+        Students
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">▤</span>
+        Teachers
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">◷</span>
+        Attendance
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">₹</span>
+        Fees & Payments
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">▧</span>
+        Examinations
+      </a>
+
+      <a class="nav-item" routerLink="/ai-assistant" routerLinkActive="active">
+        <span class="nav-icon">▣</span>
+        AI Assistant
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-card">
+        <div class="admin-avatar">AD</div>
+        <div>
+          <strong>Admin User</strong>
+          <small>Administrator</small>
+        </div>
+        <span class="more-icon">•••</span>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="breadcrumb">
+        <span>Pages</span>
+        <span>/</span>
+        <strong>{{ pageTitle }}</strong>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="school-name">
+          {{ schoolName }}
+        </div>
+
+        <button class="notification-button"
+                title="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="profile-avatar">AD</div>
+
+      </div>
+
+    </header>
+
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="dashboard-content">
+
+      <!-- PAGE HEADING -->
+      <div class="page-heading">
+
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back! Here's what's happening in your school today.</p>
+        </div>
+
+        <button class="date-button">
+          ▦
+          {{ currentDate | date:'dd MMM yyyy' }}
+        </button>
+
+      </div>
+
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon students-icon">♙</span>
+            <span class="trend positive">↑ 12.5%</span>
+          </div>
+
+          <p>Total Students</p>
+          <h2>{{ studentCount | number }}</h2>
+          <small>Compared to last month</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon teachers-icon">♟</span>
+            <span class="trend positive">↑ 5.2%</span>
+          </div>
+
+          <p>Total Teachers</p>
+          <h2>{{ teacherCount }}</h2>
+          <small>Active teaching staff</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon classes-icon">▦</span>
+            <span class="trend neutral">No change</span>
+          </div>
+
+          <p>Total Classes</p>
+          <h2>{{ totalClasses }}</h2>
+          <small>Across all academic levels</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon attendance-icon">◷</span>
+            <span class="trend positive">↑ 2.4%</span>
+          </div>
+
+          <p>Attendance Rate</p>
+          <h2>{{ attendancePercentage }}%</h2>
+          <small>Today's attendance</small>
+
+        </div>
+
+      </div>
+      
+
+<!-- ACADEMIC AND FEE SUMMARY -->
+
+<section class="section-heading">
+  <div>
+    <h2>Academic & Fee Summary</h2>
+    <p>Financial overview for the current academic year.</p>
+  </div>
+</section>
+
+<div class="stats-grid">
+
+  <div class="stat-card">
+    <div class="stat-icon students-icon">₹</div>
+
+    <p>Total Fees</p>
+
+    <h2>
+      {{ totalFees | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+    </h2>
+
+    <small>{{ academicYear }}</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon attendance-icon">✓</div>
+
+    <p>Paid Fees</p>
+
+    <h2>
+      {{ paidFees | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+    </h2>
+
+    <small>Successfully paid</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon classes-icon">!</div>
+
+    <p>Pending Fees</p>
+
+    <h2>
+      {{ pendingFees | currency:'INR':'symbol':'1.0-0':'en-IN' }}
+    </h2>
+
+    <small>Outstanding amount</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon teachers-icon">◷</div>
+
+    <p>Last Payment Date</p>
+
+    <h2>
+      {{ feePaymentDate | date:'dd MMM yyyy' }}
+    </h2>
+
+    <small>Last recorded payment</small>
+  </div>
+
+</div>
+
+<div class="table-card" style="padding: 22px; margin-top: 20px;">
+
+  <h3>Fee Collection Progress</h3>
+
+  <div class="attendance-cell">
+    <div class="progress-bar" style="width: 100%; height: 12px;">
+      <div
+        class="progress-fill"
+        [style.width.%]="(paidFees / totalFees) * 100">
+      </div>
+    </div>
+
+    <strong>
+      {{ (paidFees / totalFees) | percent:'1.0-1' }}
+    </strong>
+  </div>
+
+  <p style="color: #8793a6; font-size: 12px;">
+    Last updated: {{ feePaymentDate | date:'dd MMMM yyyy' }}
+  </p>
+
+</div>
+
+
+      <!-- STUDENT SECTION -->
+      <div class="section-heading">
+
+        <div>
+          <h2>Student Overview</h2>
+          <p>Monitor student attendance and information.</p>
+        </div>
+
+        <button class="primary-button">
+          + Add Student
+        </button>
+
+      </div>
+
+
+      <!-- SEARCH AND FILTER -->
+      <div class="table-card">
+
+        <div class="table-toolbar">
+
+          <div class="search-box">
+            <span>⌕</span>
+
+            <input
+              type="text"
+              [(ngModel)]="searchText"
+              placeholder="Search by student name or ID...">
+
+            <button
+              *ngIf="searchText"
+              (click)="clearSearch()"
+              class="clear-button">
+              ×
+            </button>
+          </div>
+
+          <div class="filter-buttons">
+
+            <button
+              [class.active]="selectedStatus === 'All'"
+              (click)="filterStudents('All')">
+              All
+            </button>
+
+            <button
+              [class.active]="selectedStatus === 'Present'"
+              (click)="filterStudents('Present')">
+              Present
+            </button>
+
+            <button
+              [class.active]="selectedStatus === 'Absent'"
+              (click)="filterStudents('Absent')">
+              Absent
+            </button>
+
+            <button
+              [class.active]="selectedStatus === 'Late'"
+              (click)="filterStudents('Late')">
+              Late
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- STUDENT TABLE -->
+        <div class="table-responsive">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>STUDENT</th>
+                <th>STUDENT ID</th>
+                <th>CLASS</th>
+                <th>ATTENDANCE</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (student of filteredStudents; track student.id) {
+
+                <tr>
+
+                  <td>
+                    <div class="student-info">
+
+                      <div
+                        class="student-avatar"
+                        [class]="student.color">
+                        {{ student.initials }}
+                      </div>
+
+                      <strong>{{ student.name }}</strong>
+
+                    </div>
+                  </td>
+
+                  <td>#{{ student.id }}</td>
+
+                  <td>{{ student.className }}</td>
+
+                  <td>
+                    <div class="attendance-cell">
+
+                      <div class="progress-bar">
+                        <div
+                          class="progress-fill"
+                          [style.width.%]="student.attendance">
+                        </div>
+                      </div>
+
+                      <span>{{ student.attendance }}%</span>
+
+                    </div>
+                  </td>
+
+                  <td>
+                    <span
+                      class="status-badge"
+                      [class.present]="student.status === 'Present'"
+                      [class.absent]="student.status === 'Absent'"
+                      [class.late]="student.status === 'Late'">
+
+                      {{ student.status }}
+
+                    </span>
+                  </td>
+
+                  <td>
+                    <button
+                      class="view-button"
+                      (click)="viewStudent(student)">
+                      View Details
+                    </button>
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+                  <td colspan="6" class="empty-state">
+                    No students found. Try another search or filter.
+                  </td>
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="table-footer">
+          Showing {{ filteredStudents.length }} of {{ students.length }} students
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
