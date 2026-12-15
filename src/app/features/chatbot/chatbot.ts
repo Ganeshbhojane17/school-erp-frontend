@@ -35,6 +35,7 @@ export class Chatbot {
   errorMessage = signal('');
 
   isChatStarted = signal(false);
+  editingMessageIndex = signal<number | null>(null);
 
   chats: Chat[] = [
     { id: 1, title: 'Student attendance' },
@@ -51,6 +52,20 @@ export class Chatbot {
     }
 
     // Immediately display user's message
+    const editIndex = this.editingMessageIndex();
+
+    if (editIndex !== null) {
+
+      // Keep messages before the edited question.
+      // Remove the edited question and all subsequent messages.
+      this.messages.update(current =>
+        current.slice(0, editIndex)
+      );
+
+      this.editingMessageIndex.set(null);
+    }
+
+    // Add the updated question.
     this.messages.update(current => [
       ...current,
       { role: 'user', text: message }
@@ -131,6 +146,7 @@ export class Chatbot {
 
 
   startNewChat(): void {
+    this.editingMessageIndex.set(null);
 
     this.messages.set([]);
 
@@ -154,5 +170,32 @@ export class Chatbot {
 
     this.isChatStarted.set(true);
     this.errorMessage.set('');
+  }
+
+  editMessage(index: number): void {
+
+    if (this.isLoading()) {
+      return;
+    }
+
+    const message = this.messages()[index];
+
+    if (!message || message.role !== 'user') {
+      return;
+    }
+
+    // Load the selected question into the input.
+    this.question = message.text;
+
+    // Remember which message is being edited.
+    this.editingMessageIndex.set(index);
+
+    // Clear previous errors.
+    this.errorMessage.set('');
+  }
+
+  cancelEdit(): void {
+    this.question = '';
+    this.editingMessageIndex.set(null);
   }
 }
