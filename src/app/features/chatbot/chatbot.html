@@ -1,4 +1,3 @@
-
 <div class="chat-layout">
 
   <!-- ================= CHAT SIDEBAR ================= -->
@@ -14,9 +13,7 @@
     </div>
 
     <!-- NEW CHAT -->
-    <button
-      class="new-chat-button"
-      (click)="startNewChat()">
+    <button class="new-chat-button" (click)="startNewChat()">
 
       <span>+</span>
       New Chat
@@ -30,16 +27,31 @@
         RECENT CHATS
       </div>
 
-      @for (chat of chats; track chat.id) {
+      @for (chat of chats(); track chat.conversationId) {
 
-        <button
-          class="recent-chat"
+      <div class="recent-chat-item">
+
+        <!-- Open conversation -->
+        <button class="recent-chat" [class.active]="currentConversationId === chat.conversationId"
           (click)="openChat(chat)">
 
           <span class="chat-icon">◷</span>
-          {{ chat.title }}
+
+          <span class="chat-title">
+            {{ chat.title }}
+          </span>
 
         </button>
+
+        <!-- Delete conversation -->
+        <button class="delete-chat-button" type="button" title="Delete conversation" aria-label="Delete conversation"
+          (click)="deleteChat(chat)">
+
+          <span>🗑</span>
+
+        </button>
+
+      </div>
 
       }
 
@@ -75,9 +87,9 @@
         </span>
 
         @if (isChatStarted()) {
-          <span>New conversation</span>
+        <span>New conversation</span>
         } @else {
-          <span>AI Assistant</span>
+        <span>AI Assistant</span>
         }
 
       </div>
@@ -96,152 +108,139 @@
       <!-- WELCOME SCREEN -->
       @if (!isChatStarted()) {
 
-        <div class="welcome-container">
+      <div class="welcome-container">
 
-          <div class="welcome-icon">
-            ✨
-          </div>
+        <div class="welcome-icon">
+          ✨
+        </div>
 
-          <h1>How can I help you today?</h1>
+        <h1>How can I help you today?</h1>
 
-          <p>
-            Ask about students, attendance, fees or school policies.
-          </p>
+        <p>
+          Ask about students, attendance, fees or school policies.
+        </p>
 
-          <!-- SUGGESTIONS -->
-          <div class="suggestion-grid">
+        <!-- SUGGESTIONS -->
+        <div class="suggestion-grid">
 
-            <button
-              class="suggestion-card"
-              (click)="question = 'Show attendance for student 101'">
+          <button class="suggestion-card" (click)="question = 'Show attendance for student 101'">
 
-              <span>◷</span>
-              <strong>Student Attendance</strong>
-              <small>Check monthly attendance</small>
+            <span>◷</span>
+            <strong>Student Attendance</strong>
+            <small>Check monthly attendance</small>
 
-            </button>
+          </button>
 
 
-            <button
-              class="suggestion-card"
-              (click)="question = 'Show fee details for student 101'">
+          <button class="suggestion-card" (click)="question = 'Show fee details for student 101'">
 
-              <span>₹</span>
-              <strong>Fee Details</strong>
-              <small>View payments and pending fees</small>
+            <span>₹</span>
+            <strong>Fee Details</strong>
+            <small>View payments and pending fees</small>
 
-            </button>
+          </button>
 
 
-            <button
-              class="suggestion-card"
-              (click)="question = 'Show student details for student 101'">
+          <button class="suggestion-card" (click)="question = 'Show student details for student 101'">
 
-              <span>♙</span>
-              <strong>Student Information</strong>
-              <small>Find student details</small>
+            <span>♙</span>
+            <strong>Student Information</strong>
+            <small>Find student details</small>
 
-            </button>
+          </button>
 
 
-            <button
-              class="suggestion-card"
-              (click)="question = 'Explain the school admission policy'">
+          <button class="suggestion-card" (click)="question = 'Explain the school admission policy'">
 
-              <span>▤</span>
-              <strong>School Policies</strong>
-              <small>Ask questions about documents</small>
+            <span>▤</span>
+            <strong>School Policies</strong>
+            <small>Ask questions about documents</small>
 
-            </button>
-
-          </div>
+          </button>
 
         </div>
+
+      </div>
 
       } @else {
 
-        <!-- ================= CHAT MESSAGES ================= -->
-        <div class="messages-container">
+      <!-- ================= CHAT MESSAGES ================= -->
+      <div class="messages-container">
 
-          @for (message of messages(); track $index) {
+        @for (message of messages(); track $index) {
 
-            <div
-              class="message-row"
-              [class.user-message]="message.role === 'user'">
+        <div class="message-row" [class.user-message]="message.role === 'user'">
 
-              <!-- MESSAGE AVATAR -->
-              <div class="message-avatar">
-                {{ message.role === 'user' ? 'AD' : 'AI' }}
-              </div>
+          <!-- MESSAGE AVATAR -->
+          <div class="message-avatar">
+            {{ message.role === 'user' ? 'AD' : 'AI' }}
+          </div>
 
 
-              <!-- MESSAGE CONTENT -->
-              <div class="message-wrapper">
+          <!-- MESSAGE CONTENT -->
+          <div class="message-wrapper">
 
-                <div class="message-content">
+            <div class="message-content">
 
-                  <!-- Render Markdown -->
-                  <markdown [data]="message.text"></markdown>
-
-                </div>
-
-
-                <!-- EDIT USER QUESTION -->
-                @if (message.role === 'user') {
-
-                  <button
-                    class="edit-message-button"
-                    (click)="editMessage($index)"
-                    [disabled]="isLoading()"
-                    title="Edit question">
-
-                    ✎ Edit
-
-                  </button>
-
-                }
-
-              </div>
+              <!-- Render Markdown -->
+              <markdown [data]="message.text"></markdown>
 
             </div>
 
-          }
 
+            <!-- EDIT USER QUESTION -->
+            @if (message.role === 'user') {
 
-          <!-- ================= LOADING INDICATOR ================= -->
-          @if (isLoading()) {
+            <button class="edit-message-button" (click)="editMessage($index)" [disabled]="isLoading()"
+              title="Edit question">
 
-            <div class="message-row">
+              ✎ Edit
 
-              <div class="message-avatar">
-                AI
-              </div>
+            </button>
 
-              <div class="message-bubble typing-indicator">
+            }
 
-                <span></span>
-                <span></span>
-                <span></span>
-
-                <small>Thinking...</small>
-
-              </div>
-
-            </div>
-
-          }
-
-
-          <!-- ================= ERROR MESSAGE ================= -->
-          @if (errorMessage()) {
-
-            <div class="error-message">
-              {{ errorMessage() }}
-            </div>
-
-          }
+          </div>
 
         </div>
+
+        }
+
+
+        <!-- ================= LOADING INDICATOR ================= -->
+        @if (isLoading()) {
+
+        <div class="message-row">
+
+          <div class="message-avatar">
+            AI
+          </div>
+
+          <div class="message-bubble typing-indicator">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+            <small>Thinking...</small>
+
+          </div>
+
+        </div>
+
+        }
+
+
+        <!-- ================= ERROR MESSAGE ================= -->
+        @if (errorMessage()) {
+
+        <div class="error-message">
+          {{ errorMessage() }}
+        </div>
+
+        }
+
+      </div>
 
       }
 
@@ -254,21 +253,19 @@
       <!-- EDITING INDICATOR -->
       @if (editingMessageIndex() !== null) {
 
-        <div class="editing-indicator">
+      <div class="editing-indicator">
 
-          <span>
-            ✎ Editing your question
-          </span>
+        <span>
+          ✎ Editing your question
+        </span>
 
-          <button
-            type="button"
-            (click)="cancelEdit()">
+        <button type="button" (click)="cancelEdit()">
 
-            Cancel
+          Cancel
 
-          </button>
+        </button>
 
-        </div>
+      </div>
 
       }
 
@@ -276,19 +273,13 @@
       <!-- INPUT CONTAINER -->
       <div class="input-container">
 
-        <textarea
-          [(ngModel)]="question"
-          placeholder="Ask your question..."
-          rows="1"
+        <textarea [(ngModel)]="question" placeholder="Ask your question..." rows="1"
           (keydown.enter)="sendOnEnter($event)">
         </textarea>
 
 
         <!-- SEND BUTTON -->
-        <button
-          class="send-button"
-          (click)="sendMessage()"
-          [disabled]="!question.trim() || isLoading()"
+        <button class="send-button" (click)="sendMessage()" [disabled]="!question.trim() || isLoading()"
           title="Send message">
 
           ↑
